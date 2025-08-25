@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outbound Call Assessment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-copy {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-copy:hover {
+            background-color: #0056b3;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .dropdown-btn {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            background: white;
+            cursor: pointer;
+            border-radius: 5px;
+            text-align: left;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: white;
+            border: 1px solid #ccc;
+            width: 100%;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 1000;
+            border-radius: 5px;
+        }
+
+        .dropdown-content label {
+            display: block;
+            padding: 8px;
+            cursor: pointer;
+        }
+
+        .dropdown-content label:hover {
+            background: #f1f1f1;
+        }
+
+        .show {
+            display: block;
+        }
+
+        .selected-options {
+            margin-top: 10px;
+            padding: 8px;
+            background: #f1f1f1;
+            border-radius: 5px;
+        }
+
+        .selected-option {
+            display: inline-block;
+            background: #007bff;
+            color: white;
+            padding: 5px 10px;
+            margin: 3px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 600px;
+            max-height: 80%;
+            overflow-y: auto;
+        }
+
+        .popup button {
+            margin-top: 10px;
+            padding: 8px 12px;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .popup button:hover {
+            background: #0056b3;
+        }
+
+        .check-item {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .check-item label {
+            font-weight: normal;
+        }
+
+        .radio-group {
+            margin-left: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Outbound Call Assessment</h2>
+
+        <div class="form-group">
+            <label>Customer Name</label>
+            <input type="text" id="customerName" placeholder="Enter customer name">
+        </div>
+
+        <div class="form-group">
+            <label>Mobile Number</label>
+            <input type="text" id="mobileNumber" placeholder="Enter mobile number">
+        </div>
+
+        <div class="form-group">
+            <label>Call Type</label>
+            <select id="callType">
+                <option value="Answered">Answered</option>
+                <option value="Not Answered">Not Answered</option>
+                <option value="Busy">Busy</option>
+                <option value="Switched Off">Switched Off</option>
+                <option value="Wrong Number">Wrong Number</option>
+                <option value="Call Back">Call Back</option>
+                <option value="Not Reachable">Not Reachable</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Action Taken</label>
+            <div class="dropdown">
+                <button type="button" class="dropdown-btn" onclick="toggleDropdown()">Select Action</button>
+                <div class="dropdown-content" id="dropdownMenu">
+                    <div class="check-item">
+                        <label>Application Review</label>
+                        <div class="radio-group">
+                            <input type="radio" name="applicationReview" value="Yes"> Yes
+                            <input type="radio" name="applicationReview" value="No"> No
+                            <input type="radio" name="applicationReview" value="N/A"> N/A
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <label>Video KYC</label>
+                        <div class="radio-group">
+                            <input type="radio" name="videoKYC" value="Yes"> Yes
+                            <input type="radio" name="videoKYC" value="No"> No
+                            <input type="radio" name="videoKYC" value="N/A"> N/A
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <label>Document Collection</label>
+                        <div class="radio-group">
+                            <input type="radio" name="documentCollection" value="Yes"> Yes
+                            <input type="radio" name="documentCollection" value="No"> No
+                            <input type="radio" name="documentCollection" value="N/A"> N/A
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <label>Loan Processing</label>
+                        <div class="radio-group">
+                            <input type="radio" name="loanProcessing" value="Yes"> Yes
+                            <input type="radio" name="loanProcessing" value="No"> No
+                            <input type="radio" name="loanProcessing" value="N/A"> N/A
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <label>Other</label>
+                        <input type="text" id="otherAction" placeholder="Enter other action">
+                    </div>
+                </div>
+            </div>
+            <div class="selected-options" id="selectedActions">No actions selected</div>
+        </div>
+
+        <div class="form-group">
+            <label>Remarks</label>
+            <textarea id="remarks" rows="3" placeholder="Enter remarks"></textarea>
+        </div>
+
+        <button class="btn btn-copy" onclick="copyDetails()">Copy</button>
+    </div>
+
+    <!-- Popup -->
+    <div class="popup" id="popup">
+        <div class="popup-content">
+            <h3>Copied Details</h3>
+            <div id="popupText"></div>
+            <button onclick="closePopup()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        function toggleDropdown() {
+            document.getElementById("dropdownMenu").classList.toggle("show");
+        }
+
+        window.onclick = function (event) {
+            if (!event.target.matches('.dropdown-btn')) {
+                let dropdowns = document.getElementsByClassName("dropdown-content");
+                for (let i = 0; i < dropdowns.length; i++) {
+                    dropdowns[i].classList.remove('show');
+                }
+            }
+        }
+
+        // ✅ Update selected options display
+        function updateSelectedActions() {
+            const selectedActions = [];
+            const checkItems = document.querySelectorAll('.dropdown-menu .check-item, .dropdown-content .check-item');
+
+            checkItems.forEach(item => {
+                const label = item.querySelector('label')?.textContent.trim();
+                const checkedRadio = item.querySelector('input[type="radio"]:checked');
+                if (checkedRadio) {
+                    selectedActions.push(`${label}: ${checkedRadio.value}`);
+                }
+            });
+
+            const otherAction = document.getElementById('otherAction').value.trim();
+            if (otherAction) {
+                selectedActions.push(`Other: ${otherAction}`);
+            }
+
+            const selectedActionsDiv = document.getElementById('selectedActions');
+            if (selectedActions.length > 0) {
+                selectedActionsDiv.innerHTML = selectedActions.map(a => `<span class="selected-option">${a}</span>`).join(' ');
+            } else {
+                selectedActionsDiv.innerHTML = 'No actions selected';
+            }
+        }
+
+        // Attach event listeners to update when radios or text change
+        document.querySelectorAll('.dropdown-content input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', updateSelectedActions);
+        });
+
+        document.getElementById('otherAction').addEventListener('input', updateSelectedActions);
+
+        // ✅ Copy details and show popup
+        function copyDetails() {
+            let name = document.getElementById('customerName').value;
+            let mobile = document.getElementById('mobileNumber').value;
+            let callType = document.getElementById('callType').value;
+            let actions = document.getElementById('selectedActions').innerText;
+            let remarks = document.getElementById('remarks').value;
+
+            let details = `
+<b>Customer Name:</b> ${name}<br>
+<b>Mobile Number:</b> ${mobile}<br>
+<b>Call Type:</b> ${callType}<br>
+<b>Action Taken:</b> ${actions}<br>
+<b>Remarks:</b> ${remarks}
+`;
+
+            navigator.clipboard.writeText(details.replace(/<br>/g, '\n').replace(/<b>|<\/b>/g, ''));
+
+            document.getElementById('popupText').innerHTML = details;
+            document.getElementById('popup').style.display = "flex";
+        }
+
+        function closePopup() {
+            document.getElementById('popup').style.display = "none";
+        }
+    </script>
+</body>
+
+</html>
